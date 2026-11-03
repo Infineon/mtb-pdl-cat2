@@ -12,6 +12,7 @@ var group__group__scb__common__functions =
     [ "Cy_SCB_IsTxComplete", "group__group__scb__common__functions.html#ga00df1df5597c1e370acd9c2e9d82455b", null ],
     [ "Cy_SCB_ClearTxFifo", "group__group__scb__common__functions.html#ga0c2569d2d15d292c1a36ed2159defb46", null ],
     [ "Cy_SCB_SetByteMode", "group__group__scb__common__functions.html#gafa7a0d6cf0d3912a044535027acdeb64", null ],
+    [ "Cy_SCB_SetI2CLowPhaseOversample", "group__group__scb__common__functions.html#ga890156b8d3a2c8dd43e282406702b659", null ],
     [ "Cy_SCB_GetInterruptCause", "group__group__scb__common__functions.html#ga9d680995b0ad16dffe53a93c121d9272", null ],
     [ "Cy_SCB_GetRxInterruptStatus", "group__group__scb__common__functions.html#ga5d2cbfbc9abd121cb8c416b3e32793bc", null ],
     [ "Cy_SCB_SetRxInterruptMask", "group__group__scb__common__functions.html#ga88953f39b6d4177b53e1c44239681f83", null ],

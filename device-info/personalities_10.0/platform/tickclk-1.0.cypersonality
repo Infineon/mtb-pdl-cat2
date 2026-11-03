@@ -62,7 +62,7 @@
     <DRC type="ERROR" text="Source clock for SYSTICK is not enabled" condition="`${error}`" >
       <FixIt action="ENABLE_BLOCK" target="`${sourceClockRsc}`" value="" valid="true" />
     </DRC>
-    <DRC type="WARNING" text="Reload value is too small and can cause incorrect behavious. Please consider to use Reload >= 200 for SYSCLK" condition="`${((sourceClock eq SYSCLK) &amp;&amp; (Reload lt 200))}`" >
+    <DRC type="WARNING" text="Reload value is too small and can cause incorrect behaviors. Please consider to use Reload >= 200 for SYSCLK" condition="`${((sourceClock eq SYSCLK) &amp;&amp; (Reload &lt; 200))}`" >
       <FixIt action="SET_PARAM" target="Reload" value="200" valid="true"/>
     </DRC>
   </DRCs>

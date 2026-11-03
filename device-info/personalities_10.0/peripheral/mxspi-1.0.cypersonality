@@ -45,9 +45,12 @@
     <ParamBool id="SlaveCapable" name="SlaveCapable" group="Internal" default="`${SPI_S eq 1}`" visible="false" editable="false" desc="This parameter specifies if SCB block supports Slave mode." />
     <ParamBool id="MasterCapable" name="MasterCapable" group="Internal" default="`${SPI_M eq 1}`" visible="false" editable="false" desc="This parameter specifies if SCB block supports Master mode." />
 
+    <!-- Declared ahead of ModeUser, which uses it to pick the default mode. -->
+    <ParamBool id="hasConnectionSclk" name="hasConnectionSclk" group="Internal" default="`${hasVisibleOption(&quot;spi_clk[0]&quot;)}`" visible="false" editable="false" desc="This parameter determines if SCLK has valid connections." />
+
     <!--General-->
 
-    <ParamChoice id="ModeUser" name="Mode" group="General" default="`${(SlaveCapable) ? CY_SCB_SPI_SLAVE : CY_SCB_SPI_MASTER}`" visible="true" editable="true" desc="This parameter specifies the mode of the SPI operation as: the slave or master.">
+    <ParamChoice id="ModeUser" name="Mode" group="General" default="`${(SlaveCapable &amp;&amp; hasConnectionSclk) ? CY_SCB_SPI_SLAVE : CY_SCB_SPI_MASTER}`" visible="true" editable="true" desc="This parameter specifies the mode of the SPI operation as: the slave or master.">
       <Entry name="Slave" value="CY_SCB_SPI_SLAVE" visible="`${SlaveCapable}`" />
       <Entry name="Master" value="CY_SCB_SPI_MASTER" visible="`${MasterCapable}`" />
     </ParamChoice>
@@ -186,9 +189,8 @@
     <ParamString id="DmMISOMsg" name="sourceClock" group="Internal" default="Drive Mode must be set to '`${!MasterMode ? &quot;Strong Drive. Input buffer off&quot; : &quot;Digital High-Z. Input buffer on&quot;}`'" visible="false" editable="false" desc="Drive mode error message." />
 
     <!-- SCLK, MOSI and MISO connections -->
-    <ParamBool id="hasConnectionSclk" name="hasConnectionSclk" group="Internal" default="`${hasVisibleOption(&quot;spi_clk[0]&quot;)}`" visible="false" editable="false" desc="This parameter determines if SCLK has valid connections." />
-    <ParamBool id="hasConnectionMosi" name="hasConnectionMosi" group="Internal" default="`${hasVisibleOption(&quot;spi_miso[0]&quot;)}`" visible="false" editable="false" desc="This parameter determines if MOSI has valid connections." />
-    <ParamBool id="hasConnectionMiso" name="hasConnectionMiso" group="Internal" default="`${hasVisibleOption(&quot;spi_mosi[0]&quot;)}`" visible="false" editable="false" desc="This parameter determines if MISO has valid connections." />
+    <ParamBool id="hasConnectionMosi" name="hasConnectionMosi" group="Internal" default="`${hasVisibleOption(&quot;spi_mosi[0]&quot;)}`" visible="false" editable="false" desc="This parameter determines if MOSI has valid connections." />
+    <ParamBool id="hasConnectionMiso" name="hasConnectionMiso" group="Internal" default="`${hasVisibleOption(&quot;spi_miso[0]&quot;)}`" visible="false" editable="false" desc="This parameter determines if MISO has valid connections." />
 
     <ParamSignal port="spi_clk[0]"  name="SCLK" group="Connections" visible="`${MasterMode ? hasConnectionSclk : true}`" desc="The Serial Clock (SCLK) from the master to slave device." canBeEmpty="`${MasterMode}`">
       <Constraint type="ACCEPT" targetLocation="ioss\[\d+\]\.port\[\d+\]\.pin.*" valid="true" >
@@ -357,6 +359,9 @@
 
     <!-- Check Master valid connections -->
     <DRC type="ERROR" text="The SCLK and MOSI connections are not available for the selected device. The SPI Master can not operate on this SCB." paramId="ModeUser" condition="`${MasterMode &amp;&amp; !hasConnectionSclk &amp;&amp; !hasConnectionMosi}`" />
+
+    <!-- Check Slave valid connections -->
+    <DRC type="ERROR" text="SPI Slave mode is not supported on SCB`${InstNumber}` of the selected device. Use an SCB instance that has the SCLK signal routed to a pin." paramId="ModeUser" condition="`${!MasterMode &amp;&amp; !hasConnectionSclk}`" />
 
   </DRCs>
 

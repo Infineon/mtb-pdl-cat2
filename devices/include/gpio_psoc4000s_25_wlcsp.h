@@ -155,12 +155,12 @@ typedef enum
 #define CSD_CMODPADD_PIN                2u
 #define CSD_CMODPADS_PORT               4u
 #define CSD_CMODPADS_PIN                2u
+#define CSD_CSHIELDPADS_PORT            4u
+#define CSD_CSHIELDPADS_PIN             1u
 #define CSD_CSH_TANKPADD_PORT           4u
 #define CSD_CSH_TANKPADD_PIN            3u
 #define CSD_CSH_TANKPADS_PORT           4u
 #define CSD_CSH_TANKPADS_PIN            3u
-#define CSD_CSHIELDPADS_PORT            4u
-#define CSD_CSHIELDPADS_PIN             1u
 #define CSD_VREF_EXT_PORT               4u
 #define CSD_VREF_EXT_PIN                0u
 #define LPCOMP_IN_N0_PORT               0u

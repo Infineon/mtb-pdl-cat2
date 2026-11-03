@@ -62,7 +62,8 @@
     <!-- Set an error if the source clock is not enabled or contains an error -->
     <ParamBool id="srcNotUsed" name="Clock Source Disabled" group="Internal" default="`${!isBlockUsed(sourceClockRsc)}`" visible="`${debug}`" editable="false" desc="" />
     <ParamBool id="error" name="Clock Error" group="Internal" default="`${srcNotUsed || getExposedMember(sourceClockRsc, &quot;error&quot;)}`" visible="`${debug}`" editable="false" desc="" />
-    <ParamRange id="sourceFreq" name="sourceFrequency" group="Internal" default="`${!error ? getExposedMember(sourceClockRsc, &quot;frequency&quot;) : 0}`" min="0" max="48000000" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamString id="maxOutFreq" name="maxOutFreq" group="Internal" default="`${getDeviceAttr(&quot;CPU_MAX_MHZ&quot;)}`" visible="false" editable="false" desc="" />
+    <ParamRange id="sourceFreq" name="sourceFrequency" group="Internal" default="`${!error ? getExposedMember(sourceClockRsc, &quot;frequency&quot;) : 0}`" min="0" max="49152000" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <ParamString id="accuracy" name="accuracy" group="Internal" default="`${!error ? getExposedMember(sourceClockRsc, &quot;accuracy&quot;) : 0}`" visible="`${debug}`" editable="false" desc="" />
     <ParamString id="sourceFrequencyInfo" name="Source Frequency" group="General" default="`${formatFrequency(sourceFreq,accuracy)}`" visible="true" editable="false" desc="Source clock frequency" />
     <ParamChoice id="divider" name="Divider" group="General" default="1" visible="true" editable="true" desc="The source clock frequency divider">
@@ -71,10 +72,9 @@
       <Entry name="4" value="4" visible="true"/>
       <Entry name="8" value="8" visible="true"/>
     </ParamChoice>
-    <ParamRange id="frequency" name="Frequency" group="Internal" default="`${sourceFreq / divider}`" min="0" max="48000000" resolution="1" visible="`${debug}`" editable="false" desc="" />
+    <ParamRange id="frequency" name="Frequency" group="Internal" default="`${sourceFreq / divider}`" min="0" max="49152000" resolution="1" visible="`${debug}`" editable="false" desc="" />
     <!-- If the frequency is less than one MHz, display its value in kHz -->
     <ParamString id="frequencyInfo" name="Frequency" group="General" default="`${formatFrequency(frequency,accuracy)}`" visible="true" editable="false" desc="The resulting HFCLK output clock frequency" />
-    <ParamString id="maxOutFreq" name="maxOutFreq" group="Internal" default="`${getDeviceAttr(&quot;CPU_MAX_MHZ&quot;) * 1000000}`" visible="false" editable="false" desc="" />
   </Parameters>
   <DRCs>
     <DRC type="ERROR" text="Source clock for HFCLK is not enabled" condition="`${srcNotUsed}`" >
@@ -84,7 +84,7 @@
     <DRC type="INFO" text="The top-level System Clocks must be enabled to generate the clock initialization code" condition="`${!isBlockUsed(&quot;srss[0].clock[0]&quot;)}`" location="srss[0].clock[0]" >
       <FixIt action="ENABLE_BLOCK" target="srss[0].clock[0]" value="" valid="true" />
     </DRC>
-    <DRC type="ERROR" text="HFCLK is faster than maximal allowed in this device `${maxOutFreq}` MHz" condition="`${frequency > maxOutFreq}`" />
+    <DRC type="ERROR" text="HFCLK is faster than maximal allowed in this device `${maxOutFreq}` MHz" condition="`${frequency > (maxOutFreq * 1000000)}`" />
   </DRCs>
   <ConfigFirmware>
     <ConfigInclude value="cy_sysclk.h" include="true" />

@@ -1,4 +1,4 @@
-SAS_REV=caddb:14868
-MPN_REV=2238
-device-db_REV=2b38adfc0523b9112bf7cf9e478f3abd37cbf04d
-fwgen_REV=2.0.0.1936
+SAS_REV=caddb:14885
+MPN_REV=2477
+device-db_REV=a405e41efd60cb8abe7fbda62e776e6d9e447276
+fwgen_REV=2.0.0.2409

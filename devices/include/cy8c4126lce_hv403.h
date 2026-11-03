@@ -147,7 +147,7 @@ typedef enum {
 #define CY_DEVICE_PSOC4HV144K
 #define CY_DEVICE_SERIES_PSOC_4_HV_PA_144K
 #define CY_SILICON_ID                   0x320011C2UL
-#define CY_HF_CLK_MAX_FREQ              24000000UL
+#define CY_HF_CLK_MAX_FREQ              24576000UL
 
 
 #include "system_cat2.h"

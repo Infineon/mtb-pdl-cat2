@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_scb_common.c
-* \version 4.70
+* \version 4.80
 *
 * Provides common API implementation of the SCB driver.
 *

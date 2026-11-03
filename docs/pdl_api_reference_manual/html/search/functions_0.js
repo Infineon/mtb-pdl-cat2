@@ -724,6 +724,7 @@ var searchData=
   ['cy_5fscb_5freadrxfifo',['Cy_SCB_ReadRxFifo',['../group__group__scb__common__functions.html#ga5d9d1b3b7d230f5d7f7982640984ab9d',1,'cy_scb_common.h']]],
   ['cy_5fscb_5fsetbytemode',['Cy_SCB_SetByteMode',['../group__group__scb__common__functions.html#gafa7a0d6cf0d3912a044535027acdeb64',1,'cy_scb_common.h']]],
   ['cy_5fscb_5fseti2cinterruptmask',['Cy_SCB_SetI2CInterruptMask',['../group__group__scb__common__functions.html#ga213ab7fca61b18cb432e91be97151d42',1,'cy_scb_common.h']]],
+  ['cy_5fscb_5fseti2clowphaseoversample',['Cy_SCB_SetI2CLowPhaseOversample',['../group__group__scb__common__functions.html#ga890156b8d3a2c8dd43e282406702b659',1,'cy_scb_common.h']]],
   ['cy_5fscb_5fsetmasterinterrupt',['Cy_SCB_SetMasterInterrupt',['../group__group__scb__common__functions.html#gab1a9c7c201923276d8310829fa43baed',1,'cy_scb_common.h']]],
   ['cy_5fscb_5fsetmasterinterruptmask',['Cy_SCB_SetMasterInterruptMask',['../group__group__scb__common__functions.html#ga0f90d52d67bf39cdf78bc8de61cd9627',1,'cy_scb_common.h']]],
   ['cy_5fscb_5fsetrxfifolevel',['Cy_SCB_SetRxFifoLevel',['../group__group__scb__common__functions.html#ga64d034531ea5eb2695ed018d6a75da68',1,'cy_scb_common.h']]],

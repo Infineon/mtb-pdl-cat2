@@ -125,6 +125,9 @@ Functions</h2></td></tr>
 <tr class="memitem:gafa7a0d6cf0d3912a044535027acdeb64"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__scb__common__functions.html#gafa7a0d6cf0d3912a044535027acdeb64">Cy_SCB_SetByteMode</a> (<a class="el" href="struct_cy_s_c_b___type.html">CySCB_Type</a> *base, bool byteMode)</td></tr>
 <tr class="memdesc:gafa7a0d6cf0d3912a044535027acdeb64"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets whether the RX and TX FIFOs are in byte mode.  <a href="#gafa7a0d6cf0d3912a044535027acdeb64">More...</a><br /></td></tr>
 <tr class="separator:gafa7a0d6cf0d3912a044535027acdeb64"><td class="memSeparator" colspan="2">&#160;</td></tr>
+<tr class="memitem:ga890156b8d3a2c8dd43e282406702b659"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE void&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__scb__common__functions.html#ga890156b8d3a2c8dd43e282406702b659">Cy_SCB_SetI2CLowPhaseOversample</a> (<a class="el" href="struct_cy_s_c_b___type.html">CySCB_Type</a> *base, uint32_t lowPhaseOvs)</td></tr>
+<tr class="memdesc:ga890156b8d3a2c8dd43e282406702b659"><td class="mdescLeft">&#160;</td><td class="mdescRight">Sets the I2C low-phase oversampling value.  <a href="#ga890156b8d3a2c8dd43e282406702b659">More...</a><br /></td></tr>
+<tr class="separator:ga890156b8d3a2c8dd43e282406702b659"><td class="memSeparator" colspan="2">&#160;</td></tr>
 <tr class="memitem:ga9d680995b0ad16dffe53a93c121d9272"><td class="memItemLeft" align="right" valign="top">__STATIC_INLINE uint32_t&#160;</td><td class="memItemRight" valign="bottom"><a class="el" href="group__group__scb__common__functions.html#ga9d680995b0ad16dffe53a93c121d9272">Cy_SCB_GetInterruptCause</a> (<a class="el" href="struct_cy_s_c_b___type.html">CySCB_Type</a> const *base)</td></tr>
 <tr class="memdesc:ga9d680995b0ad16dffe53a93c121d9272"><td class="mdescLeft">&#160;</td><td class="mdescRight">Returns the mask of bits showing the source of the current triggered interrupt.  <a href="#ga9d680995b0ad16dffe53a93c121d9272">More...</a><br /></td></tr>
 <tr class="separator:ga9d680995b0ad16dffe53a93c121d9272"><td class="memSeparator" colspan="2">&#160;</td></tr>
@@ -599,6 +602,45 @@ Functions</h2></td></tr>
   </table>
   </dd>
 </dl>
+
+</div>
+</div>
+<a id="ga890156b8d3a2c8dd43e282406702b659"></a>
+<h2 class="memtitle"><span class="permalink"><a href="#ga890156b8d3a2c8dd43e282406702b659">&#9670;&nbsp;</a></span>Cy_SCB_SetI2CLowPhaseOversample()</h2>
+
+<div class="memitem">
+<div class="memproto">
+      <table class="memname">
+        <tr>
+          <td class="memname">__STATIC_INLINE void Cy_SCB_SetI2CLowPhaseOversample </td>
+          <td>(</td>
+          <td class="paramtype"><a class="el" href="struct_cy_s_c_b___type.html">CySCB_Type</a> *&#160;</td>
+          <td class="paramname"><em>base</em>, </td>
+        </tr>
+        <tr>
+          <td class="paramkey"></td>
+          <td></td>
+          <td class="paramtype">uint32_t&#160;</td>
+          <td class="paramname"><em>lowPhaseOvs</em>&#160;</td>
+        </tr>
+        <tr>
+          <td></td>
+          <td>)</td>
+          <td></td><td></td>
+        </tr>
+      </table>
+</div><div class="memdoc">
+
+<p>Sets the I2C low-phase oversampling value. </p>
+<p>In I2C slave mode, this value defines the number of SCB clock cycles used for the tSU-DAT timing between ACK/NACK or data becoming ready and the release of SCL after slave clock stretching. In I2C master mode, the value defines the low phase oversampling value.</p>
+<dl class="params"><dt>Parameters</dt><dd>
+  <table class="params">
+    <tr><td class="paramname">base</td><td>The pointer to the SCB instance.</td></tr>
+    <tr><td class="paramname">lowPhaseOvs</td><td>The value written to the LOW_PHASE_OVS field. The valid range is 0 to 15. The resulting number of SCB clock cycles is lowPhaseOvs + 1.</td></tr>
+  </table>
+  </dd>
+</dl>
+<dl class="section note"><dt>Note</dt><dd>This function should be called only while the SCB block is disabled. </dd></dl>
 
 </div>
 </div>

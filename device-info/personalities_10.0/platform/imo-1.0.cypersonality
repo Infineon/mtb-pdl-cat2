@@ -42,6 +42,7 @@
     <!-- PDL documentation -->
     <ParamDoc id="pdlDoc" name="Configuration Help" group="Peripheral Documentation" default="file:///`${cy_libs_path()}`/docs/pdl_api_reference_manual/html/group__group__sysclk__imo.html" linkText="Open IMO Documentation" visible="true" desc="Opens the Peripheral Driver Library Documentation" />
 
+    <ParamString id="maxOutFreq" name="maxOutFreq" group="Internal" default="`${getDeviceAttr(&quot;CPU_MAX_MHZ&quot;)}`" visible="false" editable="false" desc="" />
     <ParamChoice id="frequency" name="Frequency (MHz)" group="Internal" default="24000000" visible="true" editable="true" desc="The nominal output frequency">
         <Entry name="24" value="24000000" visible="true" />
         <Entry name="28" value="28000000" visible="true" />
@@ -50,8 +51,9 @@
         <Entry name="40" value="40000000" visible="true" />
         <Entry name="44" value="44000000" visible="true" />
         <Entry name="48" value="48000000" visible="true" />
+        <Entry name="49.152" value="49152000" visible="`${(maxOutFreq eq 49.152) || (maxOutFreq eq 24.576)}`" />
     </ParamChoice>
-    <ParamRange id="frequencyMHz" name="Frequency in MHz" group="Internal" default="`${frequency / 1000000}`" min="24" max="48" resolution="1" visible="false" editable="false" desc="" />
+    <ParamRange id="frequencyMHz" name="Frequency in MHz" group="Internal" default="`${frequency / 1000000.0}`" min="24" max="49.152" resolution="0.001" visible="false" editable="false" desc="" />
     <ParamBool id="dynamicImoPresent" name="dynamicImoPresent" group="Internal" default="`${(lookupExpression(&quot;HAS_DYNAMIC_IMO&quot;, 0) eq 1 ? true : false)}`" visible="true" editable="false" desc="" />
     <ParamChoice id="trim" name="Trim with" group="General" default="2" visible="`${((hasBlock(&quot;wco[0]&quot;)) || (hasBlock(&quot;pass[0].sar[0]&quot;)))}`" editable="true" desc="Allows to trim IMO">
         <Entry name="None" value="2" visible="true" />
@@ -76,8 +78,9 @@
   <ConfigFirmware>
     <ConfigDefine name="CY_CFG_SYSCLK_IMO_ENABLED" value="1" public="false" include="true" />
     <ConfigDefine name="CY_CFG_SYSCLK_IMO_FREQ_HZ" value="`${frequency}`UL" public="true" include="true" />
-    <ConfigDefine name="CY_CFG_SYSCLK_IMO_FREQ_MHZ" value="`${frequencyMHz}`UL" public="true" include="true" />
-    <ConfigDefine name="CY_CFG_SYSCLK_IMO_FREQ" value="CY_SYSCLK_IMO_`${frequencyMHz}`MHZ" public="true" include="true" />
+    <!-- Whole MHz values keep the integer form (e.g. 24UL) for backward compatibility; 49.152 has no integer form. -->
+    <ConfigDefine name="CY_CFG_SYSCLK_IMO_FREQ_MHZ" value="`${frequencyMHz eq 49.152 ? &quot;49.152&quot; : frequency / 1000000}``${frequencyMHz eq 49.152 ? &quot;&quot; : &quot;UL&quot;}`" public="true" include="true" />
+    <ConfigDefine name="CY_CFG_SYSCLK_IMO_FREQ" value="CY_SYSCLK_IMO_`${frequencyMHz eq 49.152 ? &quot;49_152&quot; : frequency / 1000000}`MHZ" public="true" include="true" />
     <ConfigDefine name="CY_CFG_SYSCLK_IMO_LOCK" value="CY_SYSCLK_IMO_LOCK_`${trim eq 1 ? &quot;WCO&quot; : &quot;NONE&quot;}`" public="true" include="`${hasBlock(&quot;wco[0]&quot;)}`" />
     <ConfigFunction signature="__STATIC_INLINE void Cy_SysClk_ImoInit(void)" body="    Cy_SysClk_ImoSetFrequency(CY_CFG_SYSCLK_IMO_FREQ);`${hasBlock(&quot;wco[0]&quot;) ? &quot;&#xA;    Cy_SysClk_ImoLock(CY_CFG_SYSCLK_IMO_LOCK);&quot; : &quot;&quot;}`" public="false" include="true" />
   </ConfigFirmware>

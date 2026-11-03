@@ -46,7 +46,9 @@
     
     <ParamBool id="suppressCodeGen" name="suppressCodeGen" group="Internal" default="true" visible="false" editable="false" desc="Prevents pins connected to this personality to generate configuration code" />
   
-    <ParamString id="maxFrequency" name="Max Frequency (MHz)" group="Internal" default="`${getDeviceAttr(&quot;CPU_MAX_MHZ&quot;) &gt; 100 ? 100 : getDeviceAttr(&quot;CPU_MAX_MHZ&quot;)}`" visible="false" editable="false" desc="The maximum EXTCLK frequency" />
+    <ParamString id="maxOutFreq" name="maxOutFreq" group="Internal" default="`${getDeviceAttr(&quot;CPU_MAX_MHZ&quot;)}`" visible="false" editable="false" desc="" />
+    <!-- EXTCLK is limited to 48 MHz on parts with a 24.576 or 49.152 MHz max CPU frequency (TRM 002-29223 Rev. *K 10.2.4, CY_SYSCLK_EXTCLK_MAX_FREQ). -->
+    <ParamString id="maxFrequency" name="Max Frequency (MHz)" group="Internal" default="`${maxOutFreq &gt; 100 ? 100 : (((maxOutFreq eq 24.576) || (maxOutFreq eq 49.152)) ? 48 : maxOutFreq)}`" visible="false" editable="false" desc="The maximum EXTCLK frequency" />
 
     <ParamRange id="extFrequency" name="Frequency (MHz)" group="General" default="24.000" min="0.001" max="`${maxFrequency}`" resolution="0.001" visible="true" editable="true" desc="" />
     <ParamRange id="frequency" name="Frequency" group="Internal" default="`${extFrequency * 1000000}`" visible="false" editable="false" min="1000" max="`${maxFrequency * 1000000}`" resolution="1" desc="" />

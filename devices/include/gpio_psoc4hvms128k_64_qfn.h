@@ -360,10 +360,6 @@ typedef enum
 #define PASS0_EXPMUX_PADS6_PIN          6u
 #define PASS0_EXPMUX_PADS7_PORT         3u
 #define PASS0_EXPMUX_PADS7_PIN          7u
-#define PASS0_SAR_EXT_VREF0_PORT        1u
-#define PASS0_SAR_EXT_VREF0_PIN         0u
-#define PASS0_SAR_EXT_VREF1_PORT        1u
-#define PASS0_SAR_EXT_VREF1_PIN         0u
 #define PASS0_SARMUX_PADS0_PORT         5u
 #define PASS0_SARMUX_PADS0_PIN          0u
 #define PASS0_SARMUX_PADS1_PORT         5u
@@ -380,6 +376,10 @@ typedef enum
 #define PASS0_SARMUX_PADS6_PIN          6u
 #define PASS0_SARMUX_PADS7_PORT         5u
 #define PASS0_SARMUX_PADS7_PIN          7u
+#define PASS0_SAR_EXT_VREF0_PORT        1u
+#define PASS0_SAR_EXT_VREF0_PIN         0u
+#define PASS0_SAR_EXT_VREF1_PORT        1u
+#define PASS0_SAR_EXT_VREF1_PIN         0u
 #define SRSS_ADFT_POR_PAD_HV_PORT       1u
 #define SRSS_ADFT_POR_PAD_HV_PIN        0u
 

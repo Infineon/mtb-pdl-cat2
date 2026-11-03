@@ -1599,6 +1599,14 @@
     #include "cypd7274_68lqxq.h"
 #elif defined (CYPD7275_68LQXQ)
     #include "cypd7275_68lqxq.h"
+#elif defined (CYPD7294_68BFXS)
+    #include "cypd7294_68bfxs.h"
+#elif defined (CYPD7295_68BFXS)
+    #include "cypd7295_68bfxs.h"
+#elif defined (CYPD7296_68BFXS)
+    #include "cypd7296_68bfxs.h"
+#elif defined (CYPD7297_68BFXS)
+    #include "cypd7297_68bfxs.h"
 #elif defined (CYPD7191_40LDXS)
     #include "cypd7191_40ldxs.h"
 #elif defined (CYPD7171_40LQXQ)
@@ -1621,6 +1629,8 @@
     #include "cypd7195_40bfxs.h"
 #elif defined (CYPD7196_40BFXS)
     #include "cypd7196_40bfxs.h"
+#elif defined (CYPD7197_40BFXS)
+    #include "cypd7197_40bfxs.h"
 #elif defined (CYPD8225_97BZXIT)
     #include "cypd8225_97bzxit.h"
 #elif defined (CYPD8125_48LDXI)
@@ -1905,6 +1915,8 @@
     #include "cy8c4147lce_hv413.h"
 #elif defined (CY8C4147LCE_HV423)
     #include "cy8c4147lce_hv423.h"
+#elif defined (CY8C4147LCE_HV453)
+    #include "cy8c4147lce_hv453.h"
 #elif defined (CY8C4147LDE_HV504)
     #include "cy8c4147lde_hv504.h"
 #elif defined (CY8C4147LDE_HV534)

@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_scb_i2c.c
-* \version 4.70
+* \version 4.80
 *
 * Provides I2C API implementation of the SCB driver.
 *

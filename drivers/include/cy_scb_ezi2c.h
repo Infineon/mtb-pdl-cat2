@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_scb_ezi2c.h
-* \version 4.70
+* \version 4.80
 *
 * Provides EZI2C API declarations of the SCB driver.
 *
@@ -124,6 +124,10 @@
 * <b>Refer to the technical reference manual (TRM) section I2C sub-section
 * Oversampling and Bit Rate to get information about how to configure the
 * I2C to run at the desired data rate</b>.
+*
+* EZI2C initializes the I2C low-phase oversampling field to
+* CY_SCB_EZI2C_LOW_PHASE_OVS_DEFAULT. To use a different value, call
+* Cy_SCB_SetI2CLowPhaseOversample() while the SCB block is disabled.
 *
 * \snippet scb_ezi2c_snippet.c EZI2C_CFG_DATA_RATE
 *
@@ -541,7 +545,11 @@ __STATIC_INLINE void Cy_SCB_EZI2C_RegisterDSClockConfig(CySCB_Type const *base,
 
 /** \cond INTERNAL */
 /* Default registers values */
-#define CY_SCB_EZI2C_I2C_CTRL   (SCB_I2C_CTRL_S_GENERAL_IGNORE_Msk | SCB_I2C_CTRL_SLAVE_MODE_Msk)
+#define CY_SCB_EZI2C_LOW_PHASE_OVS_DEFAULT (3UL)
+#define CY_SCB_EZI2C_I2C_CTRL   (SCB_I2C_CTRL_S_GENERAL_IGNORE_Msk | \
+                                 SCB_I2C_CTRL_SLAVE_MODE_Msk        | \
+                                 _VAL2FLD(SCB_I2C_CTRL_LOW_PHASE_OVS, \
+                                           CY_SCB_EZI2C_LOW_PHASE_OVS_DEFAULT))
 #define CY_SCB_EZI2C_RX_CTRL    (CY_SCB_I2C_RX_CTRL)
 #define CY_SCB_EZI2C_TX_CTRL    (CY_SCB_I2C_TX_CTRL)
 

@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_scb_uart.h
-* \version 4.70
+* \version 4.80
 *
 * Provides UART API declarations of the SCB driver.
 *

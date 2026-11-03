@@ -121,6 +121,8 @@ Changelog</h1>
 <tr>
 <th>Version</th><th>Changes</th><th>Reason for Change </th></tr>
 <tr>
+<td>4.80 </td><td>EZI2C: Configured the default I2C low-phase oversampling value to meet the slave tSU-DAT timing requirement after clock stretching. Added <a class="el" href="group__group__scb__common__functions.html#ga890156b8d3a2c8dd43e282406702b659">Cy_SCB_SetI2CLowPhaseOversample()</a> to configure a custom low-phase oversampling value. </td><td>Bug fix and API improvement.  </td></tr>
+<tr>
 <td>4.70 </td><td>EZI2C: Fixed issue with the address being interpreted as a data byte if the interrupt is not handled in time, particularly when the transfer has a Repeated Start or when several transfers are initiated one-by-one with the minimal time interval. Applicable only if two addresses are enabled. </td><td>Bug fix.  </td></tr>
 <tr>
 <td>4.60 </td><td>I2C: In SlaveHandleStop, discard the data in RxFifo, if address match Interrupt is not set. </td><td>Functionality improvement.  </td></tr>

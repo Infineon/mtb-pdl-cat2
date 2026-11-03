@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_scb_ezi2c.c
-* \version 4.70
+* \version 4.80
 *
 * Provides EZI2C API implementation of the SCB driver.
 *

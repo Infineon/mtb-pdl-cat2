@@ -152,7 +152,7 @@
            desc=""
            visible="`${$idx &lt; SensorCount}`"
            canBeEmpty="`${!($idx &lt; SensorCount)}`"
-           group="CAPSENSE™ Sensors"
+           group="`${(SensorName$idx eq &quot;Cref0&quot;) ? &quot;External Capacitors&quot; : (SensorName$idx eq &quot;Cref1&quot;) ? &quot;External Capacitors&quot; : &quot;CAPSENSE™ Sensors&quot;}`"
            multiSelect="true"
            repeatCount="32"/>
     </ParamMux>
