@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_flash.h
-* \version 1.30
+* \version 1.30.1
 *
 * Provides the API declarations of the Flash driver.
 *
@@ -86,6 +86,12 @@
 *
 * <table class="doxtable">
 *   <tr><th>Version</th><th style="width: 52%;">Changes</th><th>Reason for Change</th></tr>
+*   <tr>
+*     <td>1.30.1</td>
+*     <td>Updated \ref Cy_Flash_WriteRow() and \ref Cy_Flash_StartWrite() API
+*         documentation to remove redundant and outdated content.</td>
+*     <td>Documentation update.</td>
+*   </tr>
 *   <tr>
 *     <td rowspan="2">1.30</td>
 *     <td>Added check for syscall completion .</td>

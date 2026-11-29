@@ -425,7 +425,7 @@
     <ConfigDefine name="`${INST_NAME}`_VREF_MV" value="`${vref_voltage_mv}`UL" public="true" include="true" />
 
     <ConfigStruct name="`${INST_NAME}`_channel_$idx_config" type="cy_stc_sar_channel_config_t" const="`${inFlash}`" public="true" include="`${ch$idx_en}`" repeatCount="24">
-      <Member name="addr"            value="(cy_en_sar_chan_config_port_pin_addr_t)(SAR`${passInst}`_VPLUS$idx_PIN | (SAR`${passInst}`_VPLUS$idx_PORT &lt;&lt; SAR_CHAN_CONFIG_POS_PORT_ADDR_Pos))" />
+      <Member name="addr"            value="(cy_en_sar_chan_config_port_pin_addr_t)(SAR`${passInst}`_VPLUS$idx_PIN | (SAR`${passInst}`_VPLUS$idx_PORT &lt;&lt; (SAR_CHAN_CONFIG_POS_PORT_ADDR_Pos - SAR_CHAN_CONFIG_POS_PIN_ADDR_Pos)))" />
       <Member name="differential"    value="`${!ch$idxNegAddrEn ? !ch$idx_se : false}`" />
       <Member name="resolution"      value="`${ch$idx_res}`" />
       <Member name="avgEn"           value="`${ch$idx_avg}`" />
@@ -434,7 +434,7 @@
       <Member name="satIntrEn"       value="`${ch$idx_sat_intr}`" />
       <!-- Negative wire addressing -->
       <Member name="negAddrEn"       value="`${ch$idxNegAddrEn}`"  include="`${ch$idxNegAddrEn}`"/>
-      <Member name="neg_addr"        value="(cy_en_sar_chan_config_neg_port_pin_addr_t)(SAR`${passInst}`_VMINUS$idx_PIN | (SAR`${passInst}`_VMINUS$idx_PORT &lt;&lt; SAR_CHAN_CONFIG_NEG_PORT_ADDR_Pos))" include="`${ch$idxNegAddrEn}`"/>
+      <Member name="neg_addr"        value="(cy_en_sar_chan_config_neg_port_pin_addr_t)(SAR`${passInst}`_VMINUS$idx_PIN | (SAR`${passInst}`_VMINUS$idx_PORT &lt;&lt; (SAR_CHAN_CONFIG_NEG_PORT_ADDR_Pos - SAR_CHAN_CONFIG_NEG_PIN_ADDR_Pos)))" include="`${ch$idxNegAddrEn}`"/>
       <!-- Broken wire detection -->
       <Member name="diagVplusSink"   value="`${ch$idxCsinkVplus}`"  include="`${ch$idxCsinkVplus &amp;&amp; (chan24 || ($idx &lt; 16))}`"/>
       <Member name="diagVplusSource" value="`${ch$idxCsrcVplus}`"   include="`${ch$idxCsrcVplus &amp;&amp; (chan24 || ($idx &lt; 16))}`"/>
@@ -443,7 +443,7 @@
     </ConfigStruct>
 
     <ConfigStruct name="`${INST_NAME}`_inj_channel_config" type="cy_stc_sar_channel_config_t" const="`${inFlash}`" public="true" include="`${inj_en}`">
-      <Member name="addr"            value="(cy_en_sar_chan_config_port_pin_addr_t)(SAR`${passInst}`_VPLUS24_PIN | (SAR`${passInst}`_VPLUS24_PORT &lt;&lt; SAR_CHAN_CONFIG_POS_PORT_ADDR_Pos))" />
+      <Member name="addr"            value="(cy_en_sar_chan_config_port_pin_addr_t)(SAR`${passInst}`_VPLUS24_PIN | (SAR`${passInst}`_VPLUS24_PORT &lt;&lt; (SAR_CHAN_CONFIG_POS_PORT_ADDR_Pos - SAR_CHAN_CONFIG_POS_PIN_ADDR_Pos)))" />
       <Member name="differential"    value="`${!inj_se}`" />
       <Member name="resolution"      value="`${inj_res}`" />
       <Member name="avgEn"           value="`${inj_avg}`" />
@@ -452,7 +452,7 @@
       <Member name="satIntrEn"       value="`${inj_sat_intr}`" />
       <!-- Negative wire addressing -->
       <Member name="negAddrEn"       value="`${chInjNegAddrEn}`"  include="`${chInjNegAddrEn}`"/>
-      <Member name="neg_addr"        value="(cy_en_sar_chan_config_neg_port_pin_addr_t)(SAR`${passInst}`_VMINUS24_PIN | (SAR`${passInst}`_VMINUS24_PORT &lt;&lt; SAR_CHAN_CONFIG_NEG_PORT_ADDR_Pos))" include="`${chInjNegAddrEn}`"/>
+      <Member name="neg_addr"        value="(cy_en_sar_chan_config_neg_port_pin_addr_t)(SAR`${passInst}`_VMINUS24_PIN | (SAR`${passInst}`_VMINUS24_PORT &lt;&lt; (SAR_CHAN_CONFIG_NEG_PORT_ADDR_Pos - SAR_CHAN_CONFIG_NEG_PIN_ADDR_Pos)))" include="`${chInjNegAddrEn}`"/>
       <!-- Broken wire detection -->
       <Member name="diagVplusSink"   value="`${chInjCsinkVplus}`"  include="`${chInjCsinkVplus}`"/>
       <Member name="diagVplusSource" value="`${chInjCsrcVplus}`"   include="`${chInjCsrcVplus}`"/>

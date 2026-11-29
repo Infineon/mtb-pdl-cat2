@@ -875,6 +875,14 @@
     #include "cy8c4147azq_s445i.h"
 #elif defined (CY8C4147AZQ_S455I)
     #include "cy8c4147azq_s455i.h"
+#elif defined (CY8C4145ZZI_S401T)
+    #include "cy8c4145zzi_s401t.h"
+#elif defined (CY8C4145LQI_S401T)
+    #include "cy8c4145lqi_s401t.h"
+#elif defined (CY8C4145ZZQ_S401T)
+    #include "cy8c4145zzq_s401t.h"
+#elif defined (CY8C4145LQQ_S401T)
+    #include "cy8c4145lqq_s401t.h"
 #elif defined (CY8C4724FNI_S402)
     #include "cy8c4724fni_s402.h"
 #elif defined (CY8C4724LQI_S401)

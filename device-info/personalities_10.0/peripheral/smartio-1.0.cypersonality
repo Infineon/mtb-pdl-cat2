@@ -68,7 +68,7 @@
       <Entry name="Signal on Chip terminal 7" value="CY_SMARTIO_CLK_CHIP7" visible="true" />
       <Entry name="Peripheral clock divider (Active)" value="CY_SMARTIO_CLK_DIVACT" visible="true" />
       <Entry name="Peripheral clock divider (Deep-Sleep)" value="CY_SMARTIO_CLK_DIVDS" visible="true" />
-      <Entry name="Peripheral clock divider (Hibernate)" value="CY_SMARTIO_CLK_DIVHIB" visible="true" />
+      <Entry name="Peripheral clock divider (Hibernate)" value="CY_SMARTIO_CLK_DIVHIB" visible="false" /> <!--'Clock sourced from a peripheral clock divider (Hibernate). Not supported. Reserved for future.`-->
       <Entry name="Low-Frequency Clock (Clk_LF)" value="CY_SMARTIO_CLK_LFCLK" visible="true" />
       <Entry name="Asynchronous" value="CY_SMARTIO_CLK_ASYNC" visible="true" />
     </ParamChoice>
