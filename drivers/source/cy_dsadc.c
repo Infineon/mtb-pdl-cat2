@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_dsadc.c
-* \version 1.10
+* \version 1.10.1
 *
 * \brief
 * Provides an API implementation of the Delta-Sigma ADC driver
@@ -447,7 +447,8 @@ void Cy_DSADC_DisableHPBGR(PACSS_MMIO_Type* base)
     base->PACSS_CTL &= ~PACSS_MMIO_PACSS_CTL_HPBGR_EN_Msk;
 }
 
-#if defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_HVDIV_PRESENT)) || defined (CY_DOXYGEN)
+#if defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) || \
+    ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_HVDIV_PRESENT)))
 /*******************************************************************************
 * Function Name: Cy_DSADC_SetGroundReference
 ****************************************************************************//**
@@ -469,7 +470,8 @@ void Cy_DSADC_SetGroundReference(PACSS_MMIO_Type* base, cy_en_dsadc_ground_refer
     /* Set ground reference */
     CY_REG32_CLR_SET(base->PACSS_CTL, PACSS_MMIO_PACSS_CTL_HVDIVG_MUX_SEL, (uint32_t)select);
 }
-#endif /* defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_HVDIV_PRESENT)) */
+#endif /* defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) ||
+          ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_HVDIV_PRESENT))) */
 
 /*******************************************************************************
 * Function Name: Cy_DSADC_GetThresholdCount

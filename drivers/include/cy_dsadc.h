@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_dsadc.h
-* \version 1.10
+* \version 1.10.1
 *
 * \brief
 * Provides an API declaration of the Delta-Sigma ADC driver
@@ -280,6 +280,12 @@
 * \section group_dsadc_changelog Changelog
 * <table class="doxtable">
 *   <tr><th>Version</th><th>Changes</th><th>Reason for Change</th></tr>
+*   <tr>
+*     <td>1.10.1</td>
+*     <td>Improved the conditional compilation of the device-specific API.
+*         No change in the resulting hex file, the functionality is preserved.</td>
+*     <td>Minor enhancement.</td>
+*   </tr>
 *   <tr>
 *     <td rowspan="2">1.10</td>
 *     <td>The OCD feature support was added for PSOC4 HVPA SPM 1.0 device.</td>
@@ -594,7 +600,8 @@ typedef enum
     CY_DSADC_AGC_AAF_BLANK_MODE_OPEN  = 1U  /**< Disconnect AAF (open SW1 see \ref aaf) */
 } cy_en_dsadc_agc_aaf_blank_mode_t;
 
-#if defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_HVDIV_PRESENT)) || defined (CY_DOXYGEN)
+#if defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) || \
+    ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_HVDIV_PRESENT)))
 /** Ground Reference options for \ref Cy_DSADC_SetGroundReference.
  * \note Supported only on devices with a High Voltage Divider (see device datasheet).
  */
@@ -629,7 +636,8 @@ typedef enum
                                            * positive, RSL should be connected to ground.
                                            */
 } cy_en_dsadc_ground_reference_t;
-#endif /* defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_HVDIV_PRESENT)) */
+#endif /* defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) ||
+          ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_HVDIV_PRESENT))) */
 
 /** Chopping Phase between the HPBGR "BGR Core" and the "output buffer".
  *
@@ -1061,7 +1069,8 @@ typedef enum
     CY_DSADC_DCHAN_NEGATIVE_PIN_VSSA     = 0x00U, /**< VSSA */
     CY_DSADC_DCHAN_NEGATIVE_PIN_VREFL    = 0x09U, /**< Voltage Reference Low Connection */
     CY_DSADC_DCHAN_NEGATIVE_PIN_SRSS_VSS = 0x0AU, /**< VDIV_RET */
-    #if defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_HVDIV_PRESENT)) || defined (CY_DOXYGEN)
+    #if defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) || \
+        ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_HVDIV_PRESENT)))
         CY_DSADC_DCHAN_NEGATIVE_PIN_VDIV_RET = 0x0BU, /**< SRSS Ground (VSS)
                                                     * \note Supported only on devices with a High Voltage Divider (see device datasheet).
                                                     */
@@ -1079,7 +1088,8 @@ typedef enum
 /** Select the positive input pin for the DCHAN while the DCHAN is being scanned. */
 typedef enum
 {
-    #if defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_HVDIV_PRESENT)) || defined (CY_DOXYGEN)
+    #if defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) || \
+        ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_HVDIV_PRESENT)))
     CY_DSADC_DCHAN_POSITIVE_PIN_HVDIV0          = 0x0U,  /**< Set the positive input pin to the output of high voltage divider 0
                                                           *   (HVDIV0 or VSENSE).
                                                           *   \note Supported only on devices with a High Voltage Divider (see device datasheet).
@@ -1095,7 +1105,8 @@ typedef enum
     CY_DSADC_DCHAN_POSITIVE_PIN_VINT            = 0x0CU, /**< Internal Temperature Sensor Input */
     CY_DSADC_DCHAN_POSITIVE_PIN_VSSA            = 0x10U, /**< Ground Connection Analog (VSSA) */
     CY_DSADC_DCHAN_POSITIVE_PIN_VSSD            = 0x11U, /**< Ground Connection Digital (VSSD) */
-    #if defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_LIN_PRESENT)) || defined (CY_DOXYGEN)
+    #if defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) || \
+        ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_LIN_PRESENT)))
     CY_DSADC_DCHAN_POSITIVE_PIN_VSSL            = 0x12U, /**< High Voltage Subsystem ground connection
                                                           *   \note Supported only on devices with a LIN PHY present (see device datasheet).
                                                           */
@@ -1636,7 +1647,8 @@ void Cy_DSADC_DisableLowPowerMode(PACSS_MMIO_Type* base);
 
 void Cy_DSADC_EnableHPBGR(PACSS_MMIO_Type* base, const cy_stc_dsadc_hpbgr_config_t* config);
 void Cy_DSADC_DisableHPBGR(PACSS_MMIO_Type* base);
-#if defined(_CYIP_HVSS_H_) || (defined(_CYIP_HVSS_V2_H_) && (0u != HVSS_HVDIV_PRESENT)) || defined (CY_DOXYGEN)
+#if defined(CY_IP_M0S8HVSS) && ((1U == CY_IP_M0S8HVSS_VERSION) || \
+    ((2U == CY_IP_M0S8HVSS_VERSION) && (0u != HVSS_HVDIV_PRESENT)))
 void Cy_DSADC_SetGroundReference(PACSS_MMIO_Type* base, cy_en_dsadc_ground_reference_t select);
 #endif
 

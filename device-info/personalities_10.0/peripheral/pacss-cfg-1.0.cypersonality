@@ -1,0 +1,327 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<!--****************************************************************************
+* \file pacss-cfg-1.0.cypersonality
+* \version 1.0
+*
+* \brief
+* PACSS Configurator solution personality.
+* Reserves the PACSS block and its sub-resources for the external PACSS
+* Configurator, which owns the DSADC configuration (cy_dsadc_configuration.c/.h).
+* The personality generates glue code that assigns the DSADC clock routed in
+* Device Configurator and calls the PACSS Configurator init function pacss_init().
+*
+********************************************************************************
+* \copyright
+* (c) 2026, Infineon Technologies AG or an affiliate of
+* Infineon Technologies AG.
+*
+* SPDX-License-Identifier: Apache-2.0
+*
+* Licensed under the Apache License, Version 2.0 (the "License");
+* you may not use this file except in compliance with the License.
+* You may obtain a copy of the License at
+*
+*     http://www.apache.org/licenses/LICENSE-2.0
+*
+* Unless required by applicable law or agreed to in writing, software
+* distributed under the License is distributed on an "AS IS" BASIS,
+* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+* See the License for the specific language governing permissions and
+* limitations under the License.
+*****************************************************************************-->
+<PersonalityTemplate id="m0s8pacss-cfg" name="PACSS Configurator Solution" version="1.0" xmlns="http://cypress.com/xsd/cyhwpersonality_v10">
+  <Constants>
+    <!-- Used only by pacssBlocked; entities are double-escaped because constants are pasted as raw XML -->
+    <Const id="PACSS_USED" value="(isBlockUsed(&amp;quot;pacss[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].dchan[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].dchan[1]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].dchan[2]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].dchan[3]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].dsm[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].dsm[1]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].agc[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].gndref[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].hpbgr[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].pwr[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].tempsensor[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].current_in[0]&amp;quot;) || isBlockUsed(&amp;quot;pacss[0].voltage_in[0]&amp;quot;) || (hasBlock(&amp;quot;pacss[0].ocd[0]&amp;quot;) &amp;amp;&amp;amp; isBlockUsed(&amp;quot;pacss[0].ocd[0]&amp;quot;)) || (hasBlock(&amp;quot;pacss[0].ocd[1]&amp;quot;) &amp;amp;&amp;amp; isBlockUsed(&amp;quot;pacss[0].ocd[1]&amp;quot;)))" />
+    <!-- The v10 schema lists only ENABLE_BLOCK/SET_PARAM but accepts a constant as the FixIt action -->
+    <Const id="DISABLE_BLOCK" value="DISABLE_BLOCK" />
+  </Constants>
+  <VirtualResourceDefinition ipblock="VirtualResource" type="vres" count="1">
+    <VirtualResourceDefinition type="pacss_cfg" display_name="PACSS Configurator" display_path="PACSS" display_mode="STATIC" count="1" profile_fileName="solutions" />
+  </VirtualResourceDefinition>
+  <FittingRules>
+    <MappingRules>
+      <IpBlock name="VirtualResource" />
+      <Resource name="vres\.pacss_cfg" />
+    </MappingRules>
+  </FittingRules>
+  <ExposedMembers/>
+  <Parameters>
+    <!-- PDL documentation link -->
+    <ParamDoc id="pdlDoc" name="Configuration Help" group="Overview" default="file:///`${cy_libs_path()}`/docs/pdl_api_reference_manual/html/group__group__dsadc.html" linkText="Open DSADC (Delta-Sigma ADC) Documentation" visible="true" desc="Opens the Peripheral Driver Library Documentation" />
+
+    <!-- External tool: PACSS Configurator owns the complete DSADC configuration -->
+    <ParamString id="cfgFileName" name="cfgFileName" group="External Tools" default="design.pacss" visible="false" editable="false" desc="" />
+    <ParamString id="cfgFilePath" name="cfgFilePath" group="External Tools" default="`${cy_design_path() . &quot;/&quot; . cfgFileName}`" visible="false" editable="false" desc="" />
+    <ParamBool id="cfgGenerated" name="cfgGenerated" group="Internal" default="`${fileExists(cy_codegen_path() . &quot;/cy_dsadc_configuration.c&quot;)}`" visible="false" editable="false" desc="" />
+    <ParamCustom id="PacssConfigurator" name="PACSS Configurator" group="External Tools" default="0"
+                 path="`${cy_tools_path(&quot;pacss-configurator&quot;) . &quot;/pacss-configurator&quot;}`"
+                 visible="true" editable="true" desc="Launch the PACSS Configurator">
+      <Arg value="`${&quot;--config=&quot; . cfgFilePath}`" />
+      <Arg value="`${&quot;--output-dir=&quot; . cy_codegen_path()}`" />
+    </ParamCustom>
+
+
+    <!-- Placement of the reserved PACSS resources -->
+    <ParamPlacement templateId="pacssMain" name="DSADC Block" group="Reserved Resources" desc="PACSS (DSADC) block reserved for the PACSS Configurator." visible="true" />
+    <Repeat count="4">
+      <ParamPlacement templateId="pacssDchan$idx" name="Digital Channel $idx" group="Reserved Resources/Digital Channels" desc="Digital channel reserved for the PACSS Configurator." visible="true" />
+    </Repeat>
+    <Repeat count="2">
+      <ParamPlacement templateId="pacssDsm$idx" name="Analog Channel (DSM) $idx" group="Reserved Resources/Analog Channels" desc="Delta-sigma modulator / analog channel reserved for the PACSS Configurator." visible="true" />
+    </Repeat>
+    <ParamPlacement templateId="pacssAgc" name="AGC" group="Reserved Resources" desc="Automatic gain control reserved for the PACSS Configurator." visible="true" />
+    <ParamPlacement templateId="pacssAref" name="Analog Reference" group="Reserved Resources" desc="Analog reference reserved for the PACSS Configurator." visible="true" />
+    <ParamPlacement templateId="pacssGndref" name="GND Reference" group="Reserved Resources" desc="Ground reference reserved for the PACSS Configurator." visible="true" />
+    <ParamPlacement templateId="pacssHpbgr" name="HP Bandgap" group="Reserved Resources" desc="High-precision bandgap reserved for the PACSS Configurator." visible="true" />
+    <Repeat count="2">
+      <ParamPlacement templateId="pacssOcd$idx" name="OCD $idx" group="Reserved Resources/OCD" desc="Over-current detector reserved for the PACSS Configurator (device dependent)." visible="true" />
+    </Repeat>
+    <ParamPlacement templateId="pacssPwr" name="Power" group="Reserved Resources" desc="PACSS power block reserved for the PACSS Configurator." visible="true" />
+    <ParamPlacement templateId="pacssTempsensor" name="Temperature Sensor" group="Reserved Resources" desc="Temperature sensor reserved for the PACSS Configurator." visible="true" />
+    <ParamPlacement templateId="pacssCurrentIn" name="Current Input" group="Reserved Resources" desc="Current input reserved for the PACSS Configurator." visible="true" />
+    <ParamPlacement templateId="pacssVoltageIn" name="Voltage Input" group="Reserved Resources" desc="Voltage input reserved for the PACSS Configurator." visible="true" />
+    <Repeat count="8">
+      <ParamPlacement templateId="pacssMuxPad$idx" name="Analog Pad $idx Resource" group="Reserved Resources/Analog Pads" desc="Analog input pad reserved for the PACSS Configurator." visible="false" />
+    </Repeat>
+
+    <!--********************************************************************
+    * Trigger and OCD signals are hidden (and reserve nothing) until the PACSS
+    * Configurator sets dchanSignalCount/ocdSignalCount; signals below the count
+    * then become visible but read-only. Analog pads and the DSADC clock are
+    * always visible and routed by the user in the Device Configurator.
+    *********************************************************************-->
+    <ParamRange id="dchanSignalCount" name="dchanSignalCount" group="Internal" default="0" min="0" max="4" resolution="1" visible="false" editable="true" desc="Number of digital-channel triggers routed by the PACSS Configurator." />
+    <ParamRange id="ocdSignalCount"   name="ocdSignalCount"   group="Internal" default="0" min="0" max="2" resolution="1" visible="false" editable="true" desc="Number of OCD outputs/triggers routed by the PACSS Configurator." />
+    <ParamRange id="padCount"         name="padCount"         group="Internal" default="0" min="0" max="8" resolution="1" visible="false" editable="true" desc="Number of analog input pads (mux_pads) routed by the PACSS Configurator." />
+    <!-- pacssMain exposes dsmClkHz, so pacss[0] holding it means this solution owns PACSS -->
+    <ParamBool id="pacssReserved" name="pacssReserved" group="Internal" default="`${isBlockUsed(&quot;pacss[0]&quot;) ? hasExposedMember(&quot;pacss[0]&quot;, &quot;dsmClkHz&quot;) : false}`" visible="false" editable="false" desc="" />
+    <ParamBool id="pacssBlocked" name="pacssBlocked" group="Internal" default="`${!pacssReserved &amp;&amp; $PACSS_USED}`" visible="false" editable="false" desc="" />
+    <!-- Set by the fix-its; templates read it in 'valid' because isBlockUsed() there crashes the MTB 3.4-3.7 personality update -->
+    <ParamBool id="reserved" name="reserved" group="Internal" default="false" visible="false" editable="true" desc="" />
+
+    <!-- Clocks: always visible, routed by the user in Device Configurator -->
+    <ParamRange templateId="pacssMain" id="dsmClkHz"    name="dsmClkHz"    group="Internal" default="3072000" min="0" max="400000000" resolution="1" visible="false" editable="false" desc="Target DSADC clock frequency in Hz." />
+    <ParamRange templateId="pacssMain" id="dsmClkMinHz" name="dsmClkMinHz" group="Internal" default="2980000" min="0" max="400000000" resolution="1" visible="false" editable="false" desc="Minimum DSADC clock frequency in Hz." />
+    <ParamRange templateId="pacssMain" id="dsmClkMaxHz" name="dsmClkMaxHz" group="Internal" default="3164000" min="0" max="400000000" resolution="1" visible="false" editable="false" desc="Maximum DSADC clock frequency in Hz." />
+    <ParamSignal templateId="pacssMain" port="clock_dsm[0]" name="DSADC Clock" group="Signals/Clocks"
+                 visible="true" editable="true" canBeEmpty="false" multiSelect="false"
+                 desc="Clock that operates the DSADC block.">
+      <Constraint type="ACCEPT" targetLocation="peri\[\d+\]\.div_(8|16)\[.*" valid="true" >
+        <Parameter id="intDivider" severity="ERROR" reason="The clock frequency must be within the range `${dsmClkMinHz / 1000000.0}` - `${dsmClkMaxHz / 1000000.0}` MHz (target `${dsmClkHz / 1000000.0}` MHz)." >
+          <Range
+            min="`${ceil(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkMaxHz)}`"
+            max="`${floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkMinHz)}`"
+            preferred="`${floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz + 0.5)}`" />
+        </Parameter>
+      </Constraint>
+      <Constraint type="ACCEPT" targetLocation="peri\[\d+\]\.div_(16_5|24_5)\[.*" valid="true" >
+        <Parameter id="intDivider" severity="ERROR" reason="Update integer divider. Clock frequency does not match desired `${dsmClkHz / 1000000.0}` MHz." >
+          <Fixed
+            value="`${floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / cast(float, dsmClkHz))}`" />
+        </Parameter>
+        <Parameter id="fracDivider" severity="ERROR" reason="Update fractional divider. Clock frequency does not match desired `${dsmClkHz / 1000000.0}` MHz." >
+          <Fixed
+            value="`${((((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz)) * 32.0) - floor(((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz)) * 32.0) >= 0.5) ? ceil(((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz)) * 32.0) : floor(((getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz) - floor(getExposedMember(&quot;REF_LOCATION&quot;, &quot;frequency&quot;) * getExposedMember(&quot;REF_LOCATION&quot;, &quot;divider&quot;) / dsmClkHz)) * 32.0)}`" />
+        </Parameter>
+      </Constraint>
+      <Constraint type="ACCEPT" targetLocation=".*" valid="true" />
+    </ParamSignal>
+    <ParamString id="pclk" name="pclk" group="Internal" default="`${pacssReserved &amp;&amp; hasConnection(&quot;pacssMain#clock_dsm&quot;, 0) ? getBlockFromSignal(&quot;pacssMain#clock_dsm[0]&quot;) : &quot;&quot;}`" visible="false" editable="false" desc="" />
+    <ParamBool id="pclkOk" name="pclkOk" group="Internal" default="`${pacssReserved ? (hasConnection(&quot;pacssMain#clock_dsm&quot;, 0) &amp;&amp; isBlockUsed(pclk)) : false}`" visible="false" editable="false" desc="" />
+
+    <!-- Triggers: block-level ports on the main PACSS resource (not the reserved dchan/ocd children) -->
+    <Repeat count="4">
+      <ParamSignal templateId="pacssMain" port="tr_start[$idx]" name="DCHAN $idx Trigger Input" group="Signals/Triggers"
+                   visible="`${$idx &lt; getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;dchanSignalCount&quot;)}`" editable="false" canBeEmpty="true" multiSelect="false"
+                   desc="The start trigger input of digital channel $idx routed by the PACSS Configurator." />
+    </Repeat>
+    <Repeat count="4">
+      <ParamSignal templateId="pacssMain" port="tr_data_val[$idx]" name="DCHAN $idx Trigger Output" group="Signals/Triggers"
+                   visible="`${$idx &lt; getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;dchanSignalCount&quot;)}`" editable="false" canBeEmpty="true" multiSelect="false"
+                   desc="The data-valid trigger output of digital channel $idx routed by the PACSS Configurator." />
+    </Repeat>
+    <Repeat count="2">
+      <ParamSignal templateId="pacssMain" port="tr_ocd[$idx]" name="OCD $idx Trigger Output" group="Signals/Triggers"
+                   visible="`${$idx &lt; getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;ocdSignalCount&quot;)}`" editable="false" canBeEmpty="true" multiSelect="false"
+                   desc="OCD $idx trigger output routed by the PACSS Configurator." />
+    </Repeat>
+
+    <!-- Pin pads: block-level analog pads (mux_pads) and OCD outputs on the main PACSS resource -->
+    <Repeat count="8">
+      <ParamSignal templateId="pacssMuxPad$idx" port="pad[0]" name="Analog Pad $idx" group="Signals/Pins"
+                   visible="true" editable="true" canBeEmpty="true" multiSelect="false"
+                   desc="The analog input of pad $idx routed by the PACSS Configurator.">
+        <Constraint type="ACCEPT" targetLocation="ioss\[\d+\]\.port\[\d+\]\.pin.*" valid="true" />
+      </ParamSignal>
+    </Repeat>
+    <Repeat count="2">
+      <ParamSignal templateId="pacssMain" port="ocd_out[$idx]" name="OCD $idx Output Pin" group="Signals/Pins"
+                   visible="`${$idx &lt; getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;ocdSignalCount&quot;)}`" editable="false" canBeEmpty="true" multiSelect="false"
+                   desc="OCD $idx output pin routed by the PACSS Configurator.">
+        <Constraint type="ACCEPT" targetLocation="ioss\[\d+\]\.port\[\d+\]\.pin.*" valid="true" />
+      </ParamSignal>
+    </Repeat>
+  </Parameters>
+  <DRCs>
+    <DRC type="ERROR" text="PACSS is configured on the Peripherals tab. Disable it to use the PACSS Configurator; those settings will be lost." condition="`${pacssBlocked}`">
+      <FixItBatch description="Disable the other PACSS personalities and reserve PACSS for the PACSS Configurator">
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0]" value="" valid="`${isBlockUsed(&quot;pacss[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].dchan[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].dchan[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].dchan[1]" value="" valid="`${isBlockUsed(&quot;pacss[0].dchan[1]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].dchan[2]" value="" valid="`${isBlockUsed(&quot;pacss[0].dchan[2]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].dchan[3]" value="" valid="`${isBlockUsed(&quot;pacss[0].dchan[3]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].dsm[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].dsm[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].dsm[1]" value="" valid="`${isBlockUsed(&quot;pacss[0].dsm[1]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].agc[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].agc[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].gndref[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].gndref[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].hpbgr[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].hpbgr[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].pwr[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].pwr[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].tempsensor[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].tempsensor[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].current_in[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].current_in[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].voltage_in[0]" value="" valid="`${isBlockUsed(&quot;pacss[0].voltage_in[0]&quot;)}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].ocd[0]" value="" valid="`${hasBlock(&quot;pacss[0].ocd[0]&quot;) ? isBlockUsed(&quot;pacss[0].ocd[0]&quot;) : false}`" />
+        <FixIt action="$DISABLE_BLOCK" target="pacss[0].ocd[1]" value="" valid="`${hasBlock(&quot;pacss[0].ocd[1]&quot;) ? isBlockUsed(&quot;pacss[0].ocd[1]&quot;) : false}`" />
+        <FixIt action="SET_PARAM" target="reserved" value="true" valid="true" />
+      </FixItBatch>
+    </DRC>
+    <DRC type="ERROR" text="PACSS is not reserved for the PACSS Configurator yet." condition="`${!pacssReserved &amp;&amp; !pacssBlocked}`">
+      <FixIt action="SET_PARAM" target="reserved" value="true" valid="true" description="Reserve PACSS for the PACSS Configurator" />
+    </DRC>
+    <DRC type="ERROR" text="DSADC Clock is not connected. Route a peripheral clock divider to it." condition="`${pacssReserved &amp;&amp; !pclkOk}`" />
+    <!-- No fix-it action can launch a tool; paramId makes the notice navigate to the launch button -->
+    <DRC type="ERROR" text="PACSS Configurator code is not generated. Open the PACSS Configurator and save the configuration." condition="`${pclkOk &amp;&amp; !cfgGenerated &amp;&amp; !fileExists(cfgFilePath)}`" paramId="PacssConfigurator" />
+  </DRCs>
+  <ConfigFirmware>
+    <ConfigTool value="`${cy_tools_path(&quot;pacss-configurator&quot;) . &quot;/pacss-configurator&quot;}`" include="`${pclkOk &amp;&amp; fileExists(cfgFilePath)}`">
+      <Arg value="--generate" />
+      <Arg value="`${&quot;--config=&quot; . cfgFilePath}`" />
+      <Arg value="`${&quot;--output-dir=&quot; . cy_codegen_path()}`" />
+    </ConfigTool>
+    <ConfigInclude value="cy_dsadc_configuration.h" include="`${pacssReserved}`" />
+    <ConfigInclude value="cy_sysclk.h" include="`${pclkOk}`" />
+    <!-- The generated cy_dsadc_configuration.c warns at build time when its clock differs from this one -->
+    <ConfigDefine name="CY_CFG_PACSS_DSADC_CLOCK_HZ" value="(`${cast(int64, floor(getExposedMember(pclk, &quot;frequency&quot;) + 0.5))}`UL)" public="true" include="`${pclkOk}`" />
+    <ConfigInstruction value="pacss_init();" include="`${pacssReserved}`" purpose="INITIALIZE" />
+    <ConfigInstruction value="Cy_SysClk_PeriphAssignDivider(PCLK_PACSS_CLOCK_DSM, `${getExposedMember(pclk, &quot;clockSel&quot;)}`);" include="`${pclkOk}`" purpose="INITIALIZE" />
+  </ConfigFirmware>
+  <!--************************************************************************
+  * Nested templates consume (reserve) the real PACSS hardware resources so
+  * they are marked "in use" and cannot be allocated by any other peripheral.
+  * The external PACSS Configurator owns their configuration.
+  * Instance counts come from device-db locations.txt.
+  *************************************************************************-->
+  <!-- Pads are reserved as real sub-blocks: mux_pads[N] is an internal wire, so it is not a routable
+       terminal and cannot be connected directly. See device-db m0s8pacss_v1 Block type="mux_pad". -->
+  <PersonalityTemplate id="pacssMuxPad$idx" repeatCount="8" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.mux_pad" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssMain" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss" />
+      </MappingRules>
+    </FittingRules>
+    <ExposedMembers>
+      <ExposedMember key="dsmClkHz" paramId="dsmClkHz" />
+    </ExposedMembers>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssDchan$idx" repeatCount="4" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.dchan" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssDsm$idx" repeatCount="2" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.dsm" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssAgc" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.agc" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssAref" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.aref" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssGndref" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.gndref" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssHpbgr" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.hpbgr" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <!-- OCD is present only on some PACSS devices (PSOC4HVPAPPM has 2; PSOC4HV144K has none).
+       Without this guard, an unplaceable child makes the whole personality illegal on OCD-less devices. -->
+  <PersonalityTemplate id="pacssOcd$idx" repeatCount="2" valid="`${hasBlock(&quot;pacss[0].ocd[&quot; . $idx . &quot;]&quot;) &amp;&amp; getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.ocd" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssPwr" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.pwr" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssTempsensor" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.tempsensor" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssCurrentIn" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.current_in" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+  <PersonalityTemplate id="pacssVoltageIn" valid="`${getParamValue(&quot;m0s8pacss-cfg&quot;, &quot;reserved&quot;)}`">
+    <FittingRules>
+      <MappingRules>
+        <IpBlock name="m0s8pacss" />
+        <Resource name="pacss\.voltage_in" />
+      </MappingRules>
+    </FittingRules>
+  </PersonalityTemplate>
+</PersonalityTemplate>

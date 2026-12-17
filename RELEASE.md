@@ -1,4 +1,4 @@
-# mtb-pdl-cat2 peripheral driver library v2.23.0
+# mtb-pdl-cat2 peripheral driver library v2.24.0
 
 See the [README.md](./README.md) and the
 [PDL API reference manual](https://infineon.github.io/mtb-pdl-cat2/pdl_api_reference_manual/html/index.html)
@@ -9,12 +9,13 @@ for a complete description of the Peripheral driver library.
 ### New Features
 
 ### Updated drivers
-- [Flash 1.30.1](https://infineon.github.io/mtb-pdl-cat2/pdl_api_reference_manual/html/group__group__flash.html)
+- [DSADC 1.10.1](https://infineon.github.io/mtb-pdl-cat2/pdl_api_reference_manual/html/group__group__dsadc.html)
+
 ### New drivers
 
 ### Updated personalities
-- Updated Smart I/O personality that now hides the unsupported "Peripheral clock divider (Hibernate)" clock source option.
-- Updated the SAR personality to correctly connect Vminus inputs from the expansion mux (EXPMUX) and diagnostic mux (DIAGMUX) in Differential (Extend Mode) Input Mode.
+- Added a PACSS Configurator solution personality that provides a single virtual-resource node and reserves the entire PACSS block and its sub-resources.
+- Updated the SAR personality to remove unsupported direct Vneg connections for single-ended channels from expansion mux (EXPMUX) and diagnostic mux (DIAGMUX) inputs. Existing projects with such connections may require an update in Device Configurator.
 
 ## Defect fixes
 
@@ -28,8 +29,8 @@ This version of PDL was validated for compatibility with the following software 
 | :---                                                                          | :----        |
 | ModusToolbox&trade;                                                           |  3.9.0       |
 | [Infineon Core Library](https://github.com/Infineon/core-lib)                 |  1.8.0       |
-| [Device Database](https://github.com/Infineon/device-db)                      |  4.42.0      |
-| CMSIS-Core(M)                                                                 |  6.1.0       |
+| [Device Database](https://github.com/Infineon/device-db)                      |  4.43.0      |
+| CMSIS-Core(M)                                                                 |  6.1.1       |
 | GCC compiler                                                                  |  14.2.1      |
 | IAR compiler                                                                  |  9.50.2      |
 | Arm&reg; compiler 6                                                           |  6.22.0      |

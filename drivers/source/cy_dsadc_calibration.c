@@ -1,6 +1,6 @@
 /***************************************************************************//**
 * \file cy_dsadc_calibration.c
-* \version 1.10
+* \version 1.10.1
 *
 * \brief
 * Provides an API implementation of the calibrations for the Delta-Sigma ADC driver
